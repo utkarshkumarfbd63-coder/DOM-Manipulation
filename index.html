@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO Meta Tags -->
+    <title>Orbitron Power Level Counter | Futuristic Gaming Dashboard</title>
+    <meta
+      name="description"
+      content="A premium futuristic cyberpunk-style gaming power level counter built with glassmorphism UI, neon glow effects, and smooth animations."
+    />
+    <meta name="keywords" content="gaming counter, power level, cyberpunk, futuristic, glassmorphism, orbitron" />
+    <meta name="author" content="CodeVeda" />
+
+    <!-- Google Fonts: Futuristic Gaming Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+
+    <!-- ===== FLOATING PARTICLES BACKGROUND ===== -->
+    <div class="particles-container" id="particles-container" aria-hidden="true">
+      <!-- Particles are injected via JavaScript -->
+    </div>
+
+    <!-- ===== ANIMATED BACKGROUND GRID ===== -->
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <!-- ===== AMBIENT GLOW ORBS ===== -->
+    <div class="ambient-orb orb-1" aria-hidden="true"></div>
+    <div class="ambient-orb orb-2" aria-hidden="true"></div>
+    <div class="ambient-orb orb-3" aria-hidden="true"></div>
+
+    <!-- ===== MAIN APP WRAPPER ===== -->
+    <main class="app-wrapper" role="main">
+
+      <!-- ===== HEADER SECTION ===== -->
+      <header class="app-header">
+        <div class="header-badge">
+          <span class="badge-dot"></span>
+          <span class="badge-text">SYSTEM ONLINE</span>
+        </div>
+        <h1 class="app-title">
+          <span class="title-line-1">ORBITRON</span>
+          <span class="title-line-2">POWER LEVEL</span>
+        </h1>
+        <p class="app-subtitle">// CYBERPUNK ENERGY CONTROL UNIT //</p>
+      </header>
+
+      <!-- ===== GLASSMORPHISM CARD ===== -->
+      <section
+        class="glass-card"
+        aria-label="Power level counter dashboard"
+        role="region"
+      >
+
+        <!-- Card inner glow border decoration -->
+        <div class="card-corner card-corner--tl" aria-hidden="true"></div>
+        <div class="card-corner card-corner--tr" aria-hidden="true"></div>
+        <div class="card-corner card-corner--bl" aria-hidden="true"></div>
+        <div class="card-corner card-corner--br" aria-hidden="true"></div>
+
+        <!-- ===== STATUS BAR ===== -->
+        <div class="status-bar">
+          <div class="status-item">
+            <span class="status-label">POWER</span>
+            <div class="status-value-bar">
+              <div class="status-fill" id="power-fill"></div>
+            </div>
+          </div>
+          <div class="status-item">
+            <span class="status-label">SESSION</span>
+            <span class="status-value" id="session-time">00:00</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">PEAK</span>
+            <span class="status-value" id="peak-display">0</span>
+          </div>
+        </div>
+
+        <!-- ===== COUNTER DISPLAY ===== -->
+        <div class="counter-display-wrapper" aria-live="polite" aria-label="Current power level">
+
+          <!-- Decorative ring -->
+          <div class="counter-ring outer-ring" aria-hidden="true"></div>
+          <div class="counter-ring mid-ring" aria-hidden="true"></div>
+          <div class="counter-ring inner-ring" aria-hidden="true"></div>
+
+          <!-- Counter label -->
+          <div class="counter-label">POWER LEVEL</div>
+
+          <!-- Main counter number -->
+          <div class="counter-number" id="counter-display">
+            <span id="counter-value">000</span>
+          </div>
+
+          <!-- Animated scan line -->
+          <div class="scan-line" aria-hidden="true"></div>
+
+          <!-- Level indicator label -->
+          <div class="counter-rank" id="counter-rank">INITIATE</div>
+        </div>
+
+        <!-- ===== CONTROL BUTTONS ===== -->
+        <div class="controls-container" role="group" aria-label="Counter controls">
+
+          <!-- Decrement Button -->
+          <button
+            class="btn btn--decrement"
+            id="btn-decrement"
+            aria-label="Decrease power level by 1"
+            title="Decrement"
+          >
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+            <span class="btn-label">DECREASE</span>
+            <div class="btn-ripple" aria-hidden="true"></div>
+            <div class="btn-glow" aria-hidden="true"></div>
+          </button>
+
+          <!-- Reset Button -->
+          <button
+            class="btn btn--reset"
+            id="btn-reset"
+            aria-label="Reset power level to zero"
+            title="Reset"
+          >
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 .49-4"></path>
+              </svg>
+            </span>
+            <span class="btn-label">RESET</span>
+            <div class="btn-ripple" aria-hidden="true"></div>
+            <div class="btn-glow" aria-hidden="true"></div>
+          </button>
+
+          <!-- Increment Button -->
+          <button
+            class="btn btn--increment"
+            id="btn-increment"
+            aria-label="Increase power level by 1"
+            title="Increment"
+          >
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+            <span class="btn-label">INCREASE</span>
+            <div class="btn-ripple" aria-hidden="true"></div>
+            <div class="btn-glow" aria-hidden="true"></div>
+          </button>
+
+        </div>
+
+        <!-- ===== STATS ROW ===== -->
+        <div class="stats-row">
+          <div class="stat-block">
+            <span class="stat-label">TOTAL INC</span>
+            <span class="stat-val" id="stat-increments">0</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-block">
+            <span class="stat-label">TOTAL DEC</span>
+            <span class="stat-val" id="stat-decrements">0</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-block">
+            <span class="stat-label">RESETS</span>
+            <span class="stat-val" id="stat-resets">0</span>
+          </div>
+        </div>
+
+      </section>
+      <!-- /glass-card -->
+
+      <!-- ===== FOOTER ===== -->
+      <footer class="app-footer">
+        <p class="footer-text">
+          <span class="footer-bracket">[</span>
+          ORBITRON POWER UNIT v2.077
+          <span class="footer-bracket">]</span>
+          &nbsp;|&nbsp; KEYBOARD: <kbd>+</kbd> INC &nbsp;<kbd>-</kbd> DEC &nbsp;<kbd>R</kbd> RESET
+        </p>
+      </footer>
+
+    </main>
+    <!-- /app-wrapper -->
+
+    <!-- ===== NOTIFICATION TOAST ===== -->
+    <div class="toast" id="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <span class="toast-icon" id="toast-icon">⚡</span>
+      <span class="toast-message" id="toast-message">COUNTER RESET</span>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
